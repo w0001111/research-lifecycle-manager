@@ -29,9 +29,10 @@ Extract only:
 - explicit correctness, sufficiency, or readiness conclusion;
 - required remedy and the artifact it changes;
 - review confidence or missing evidence;
+- marginal-benefit band and acceptance-risk reduction for candidate revisions when reported;
 - active research freeze or stop state when relevant.
 
-Do not copy a Reviewer score, score band, rubric, priority list, maturity percentage, or acceptance estimate into lifecycle state or Completion.
+Do not copy a Reviewer score, score band, rubric, priority list, maturity percentage, or acceptance estimate into lifecycle readiness or checklist Completion. Persist only the comparable conclusion, issue identity, confidence, marginal-benefit band, acceptance-risk reduction, and freeze/stop state needed for the investment decision.
 
 Treat Reviewer evidence as comparable only when it matches the current problem, model, algorithm, evidence set, manuscript version, target venue, and relevant iteration boundary.
 
@@ -48,6 +49,18 @@ For each actionable Reviewer issue:
 5. Determine whether the smallest sufficient remedy changes a locked semantic contract.
 6. Route to Internal Iteration, External Rollback Pending, Research Debt, or Rejected.
 7. Apply the Priority Guard before changing Next Priority.
+8. Send only an Accepted candidate to the Research Investment Controller before creating a commitment.
+
+After one Reviewer-derived remedy receives `Invest Now` or `Conditional Go`, give only that commitment to the Execution Planner in Execute mode or on explicit request. Do not convert the Reviewer's complete issue inventory or priority list into parallel execution tasks.
+
+## Support investment decisions
+
+Request Reviewer or qualified expert evidence when a decision depends on manuscript or venue consequences that lifecycle evidence cannot establish, including whether simulation-only evidence is adequate, whether a revision remains submission-blocking, or whether additional work has negligible marginal value.
+
+- Use the Reviewer's workload, marginal-benefit, and acceptance-risk-reduction bands as evidence.
+- If no comparable review exists, set acceptance-risk reduction to `Unverified`; do not guess a score increase or acceptance probability.
+- Let early-stage gate leverage and information value justify valid work even when manuscript review is premature.
+- Apply a Reviewer provisional freeze or formal stop as a hard upper constraint on research investment.
 
 Typical routes:
 
@@ -66,7 +79,7 @@ Keep the lifecycle issue `Open` while the defect remains, `Resolved` after a rem
 - Map an unresolved stage-relevant issue to `Not Ready` when it makes an exit condition fail.
 - Map missing or non-comparable required review evidence to `Unverified`.
 - Map an explicit no-blocker conclusion to the relevant met exit condition; verify every other exit condition separately.
-- List at most three active exit blockers in output.
+- Show only the critical blocker in the default Autopilot response; list at most three active exit blockers in Full Audit.
 - After a fix, request re-review only when the artifact or decisive evidence changed.
 
 Internal review loops may repeat:
@@ -82,7 +95,7 @@ A Reviewer finding never unlocks a stage.
 When the remedy changes a locked deliverable:
 
 1. Identify the earliest affected locked stage.
-2. Estimate rollback Cost and stage-exit Benefit.
+2. Evaluate rollback cost, stage-gate leverage, information value, alternatives, and failure consequence through the Research Investment Controller.
 3. Reject a low-value rollback proposal.
 4. For a necessary rollback, set `External Rollback Pending`, stop downstream work, and make explicit user authorization the Next Priority.
 5. Pause the current milestone while the decision is pending.

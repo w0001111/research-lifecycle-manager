@@ -1,4 +1,4 @@
 interface:
-  display_name: "Research Lifecycle Manager v2.1"
-  short_description: "管理科研迭代、阶段锁定、优先级、科研债务与决策追踪"
-  default_prompt: "Use $research-lifecycle-manager to classify this issue or idea, protect locked stages, and give me the single next research priority."
+  display_name: "Research Lifecycle Manager"
+  short_description: "自动判断科研成熟度、投入价值、停止条件，并管理下一步研究决策"
+  default_prompt: "Use $research-lifecycle-manager to take over or continue this research project in Autopilot mode, decide whether the next investment is worthwhile, and show only the critical path."
