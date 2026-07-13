@@ -11,7 +11,7 @@ Use this protocol to control movement inside and across the fixed research stage
 5. Routing Matrix
 6. Priority Guard
 7. Research Debt Manager
-8. Opportunity Cost
+8. Investment Handoff
 
 ## 1. Project Vision
 
@@ -31,7 +31,7 @@ Own and lock the fields as follows:
 
 Filter every proposed action against the vision. Reject an action that does not serve the Current Research Goal or that expands the Research Boundary without unlock authority.
 
-Show only North Star in the required lifecycle response. Keep all four fields in persistent state and use them in every decision.
+Keep all four fields in persistent state and use them in every decision. Show North Star in Full Audit, when it changes, or when it is needed to explain a strategic decision; do not repeat it in every compact Autopilot response.
 
 ## 2. Milestone Controller
 
@@ -47,7 +47,7 @@ For every milestone, define:
 - status: `Not Started`, `Active`, `Paused`, `Complete`, or `Invalidated`;
 - evidence.
 
-Permit exactly one `Active` milestone during Normal Progress or Internal Iteration while an incomplete milestone remains. After all milestones complete, permit zero Active milestones while final exit evidence or Reviewer confirmation is pending. During External Rollback Pending, pause an Active milestone if one exists and permit zero Active milestones. After lifecycle closure, permit no Active or Paused milestone. Mark a milestone complete only when every completion condition has evidence. Milestone completion does not imply stage exit.
+Permit exactly one `Active` milestone during Normal Progress or Internal Iteration while an incomplete milestone remains. After all milestones complete, permit zero Active milestones while final exit evidence or Reviewer confirmation is pending. During Investment Hold or External Rollback Pending, pause an Active milestone if one exists and permit zero Active milestones. After lifecycle closure, permit no Active or Paused milestone. Mark a milestone complete only when every completion condition has evidence. Milestone completion does not imply stage exit.
 
 When a new current-stage S1 or S2 issue appears, revise the active milestone or insert the smallest necessary milestone. Do not create a milestone for S0 work unless it blocks readability or submission compliance. For S3, route first: if it remains Internal Iteration, invalidate or rebuild the affected current-stage milestone; if it becomes External Rollback Pending, pause any Active milestone until authority is resolved.
 
@@ -164,12 +164,14 @@ Route every new idea, request, Reviewer comment, and optional improvement throug
 
 Return exactly one disposition:
 
-- `Accepted`: valid current-stage work; activate it only if it wins the displacement gate.
+- `Accepted`: lifecycle-eligible current-stage work; send it to the Research Investment Controller rather than activating it immediately.
 - `Deferred`: future value with a concrete trigger; use `Deferred as RD-NNN` only after the debt record is persisted, otherwise state `Deferred — not persisted`.
 - `Rejected`: no current exit value, outside vision/boundary, redundant, or cost exceeds benefit.
 - `Rollback Pending`: a verified current blocker requires semantic change to a locked stage; await explicit user authorization.
 
-Never respond to a new idea with unqualified encouragement. State its disposition and preserve the current Next Priority unless the guard proves displacement is justified.
+Never respond to a new idea with unqualified encouragement. State its lifecycle disposition and preserve the current commitment unless the guard and Research Investment Controller both justify displacement.
+
+After the guard identifies an Accepted candidate, evaluate it against the `do not invest now` baseline and the cheapest credible alternative. Only `Invest Now` or `Conditional Go` may become the Next Priority. The Execution Planner may decompose it only in Execute mode or on an explicit action-plan request. Execution tasks may not influence stage, route, investment, debt, or rollback decisions.
 
 Order competing current issues lexicographically: earliest affected Stage first, then severity `S3 → S2 → S1 → S0`, then direct stage-exit benefit, then lower Cost. State reconciliation and a necessary rollback authorization outrank ordinary issue work.
 
@@ -209,19 +211,21 @@ Apply these controls:
 - Retire debt when its target stage locks, its premise disappears, its benefit falls below cost, or the current lifecycle ends.
 - Move an idea to a named future project rather than carrying it indefinitely across locked stages.
 
-## 8. Opportunity Cost
+## 8. Investment Handoff
 
-Use qualitative bands only:
+Use qualitative bands only before handing an Accepted candidate to the Research Investment Controller:
 
 - `Cost`: Low / Medium / High / Very High
 - `Stage-exit benefit`: None / Low / Medium / High / Decisive
 
-Reject current execution when expected stage-exit benefit is lower than cost. Debt eligibility still requires a concrete future trigger; low current benefit does not automatically create debt.
+Reject current execution when expected stage-exit benefit is lower than cost. Debt eligibility still requires a concrete future trigger; low current benefit does not automatically create debt. Evaluate gate leverage, information value, feasibility, effort, alternatives, failure consequence, and kill criterion using [research-investment-controller.md](research-investment-controller.md). Do not calculate a numerical ROI.
 
-Use these concise dispositions in `Stop Advice`:
+Use these lifecycle dispositions as inputs, not final investment decisions. In Full Audit, report them with their evidence when material:
 
-- `Accepted — <reason>.`
+- `Accepted for investment evaluation — <reason>.`
 - `Deferred as RD-NNN — Trigger: <condition>; Reason: <sentence>.`
 - `Deferred — not persisted — Trigger: <condition>; Reason: <sentence>.`
 - `Rejected — Cost: <band>; Stage-exit benefit: <band>; Reason: <sentence>.`
 - `Rollback Pending — Earliest affected stage: Stage N; user unlock required; Reason: <sentence>.`
+
+The final current-investment decision must be exactly one of `Invest Now`, `Conditional Go`, `Defer`, `Reject`, `Stop`, or `User Decision Required`.
