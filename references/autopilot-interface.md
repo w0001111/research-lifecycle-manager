@@ -1,6 +1,6 @@
 # Autopilot Interface and Output Modes
 
-Keep user input minimal. Internal lifecycle complexity belongs in the Skill and persistent state, not in the prompt or default response.
+Keep user input minimal after explicit invocation. Internal lifecycle complexity belongs in the Skill and persistent state, not in the prompt or default response. Require `$research-lifecycle-manager` in the current user message every time; do not infer continued activation from conversation history.
 
 ## Contents
 
@@ -14,15 +14,15 @@ Keep user input minimal. Internal lifecycle complexity belongs in the Skill and 
 
 ## 1. Intent inference
 
-Interpret short requests without asking the user to choose a research dimension:
+After removing the explicit `$research-lifecycle-manager` invocation marker, interpret the remaining short request without asking the user to choose a research dimension:
 
-- `接管 <path>` or equivalent — initialize or recover the named project, determine the earliest unresolved gate, and enter Autopilot Decision mode.
-- `继续`, `现在怎么办`, or equivalent — recover state and evidence changes, reassess value, and return the current decision.
-- `执行` or equivalent — execute one bounded slice of the currently approved commitment after revalidation.
-- `完整审计`, `显示详细状态`, or equivalent — show the full lifecycle control record without changing research direction merely because details were requested.
-- `评估这个想法: ...` — route and evaluate the proposal against the current commitment without assuming it should displace work.
+- `$research-lifecycle-manager 接管 <path>` — initialize or recover the named project, determine the earliest unresolved gate, and enter Autopilot Decision mode.
+- `$research-lifecycle-manager 继续` — recover state and evidence changes, reassess value, and return the current decision.
+- `$research-lifecycle-manager 执行` — execute one bounded slice of the currently approved commitment after revalidation.
+- `$research-lifecycle-manager 完整审计` — show the full lifecycle control record without changing research direction merely because details were requested.
+- `$research-lifecycle-manager 评估这个想法: ...` — route and evaluate the proposal against the current commitment without assuming it should displace work.
 
-When the user invokes the Skill with a project but no subcommand, default to `继续`. Do not require the user to say whether to inspect novelty, theory, data, algorithms, experiments, writing, or submission.
+When the user explicitly invokes the Skill with a project but no subcommand, default to `继续`. Do not require the user to say whether to inspect novelty, theory, data, algorithms, experiments, writing, or submission. When the invocation marker is absent, do not apply this interface even if the wording resembles a supported subcommand.
 
 ## 2. Zero-configuration project recovery
 
